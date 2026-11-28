@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi AI Workspace</title>
+  <link rel="stylesheet" href="../../styles/workspace.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="topbar-group">
+        <span class="brand" data-i18n="appTitle">Multi AI Workspace</span>
+        <select id="presetSelect" class="lang-select" aria-label="Preset"></select>
+        <button type="button" id="openPresetBtn" class="btn" data-i18n="presetSaveBtn">프리셋</button>
+        <button type="button" id="openCustomAiBtn" class="btn btn-accent-soft" data-i18n="addAiBtn">+ AI 추가</button>
+        <button type="button" id="newChatAllBtn" class="btn" data-i18n="newChatAllBtn">+ 새 대화</button>
+      </div>
+
+      <div class="topbar-group">
+        <button type="button" class="btn" data-layout="1x2">1×2</button>
+        <button type="button" class="btn active" data-layout="1x3">1×3</button>
+        <button type="button" class="btn" data-layout="2x2">2×2</button>
+      </div>
+
+      <div class="topbar-group">
+        <select id="quickLangSelect" class="lang-select" aria-label="Language">
+          <option value="ko">🌐 한국어</option>
+          <option value="en">🌐 English</option>
+          <option value="ja">🌐 日本語</option>
+        </select>
+        <button type="button" id="reloadAllBtn" class="btn" data-i18n="reloadAll">새로고침</button>
+        <button type="button" id="togglePromptBarBtn" class="btn" data-i18n="togglePromptBar">통합 입력창</button>
+        <button type="button" id="openHistoryBtn" class="btn" data-i18n="historyBtn">템플릿·기록</button>
+        <button type="button" id="openSettingsBtn" class="btn" data-i18n="settingsBtn">설정</button>
+      </div>
+    </header>
+
+    <main id="stage" class="stage" aria-label="AI Workspace Panels"></main>
+
+    <section id="promptBar" class="prompt-bar">
+      <textarea
+        id="promptInput"
+        class="prompt-input"
+        rows="2"
+        data-i18n-placeholder="promptPlaceholder"
+        placeholder="공통 질문을 입력하세요. Ctrl+Enter: 동시 전송 · Ctrl+Shift+Enter: 입력만 채우기 (Enter 줄바꿈)"
+      ></textarea>
+      <div class="prompt-controls">
+        <div class="prompt-sub-row">
+          <button type="button" id="sendSelectedBtn" class="btn btn-primary" data-i18n="sendSelected">전송 (Ctrl+Enter)</button>
+          <button type="button" id="fillSelectedBtn" class="btn" data-i18n="fillSelected">입력만</button>
+        </div>
+        <div class="prompt-sub-row">
+          <button type="button" id="copySelectedBtn" class="btn" style="flex: 1;" data-i18n="copySelected">복사</button>
+          <button type="button" id="saveTemplateBtn" class="btn" style="flex: 1;" data-i18n="saveTemplate">템플릿</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Save / Manage Presets Modal -->
+  <dialog id="presetDialog">
+    <div class="dialog-header">
+      <h2 class="dialog-title" data-i18n="presetDialogTitle">작업 프리셋 저장 / 관리</h2>
+      <button type="button" class="btn" data-close="presetDialog" data-i18n="closeBtn">닫기</button>
+    </div>
+    <form id="presetForm">
+      <div class="form-field">
+        <label for="presetNameInput" data-i18n="presetNameLabel">현재 구성을 새 프리셋으로 저장</label>
+        <input
+          type="text"
+          id="presetNameInput"
+          class="text-input"
+          data-i18n-placeholder="presetNamePlaceholder"
+          placeholder="예: 코딩 비교 모드"
+          required
+        />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="presetSaveSubmit">현재 구성 저장</button>
+    </form>
+    <h3 style="margin: 16px 0 8px; font-size: 13px;" data-i18n="presetListHeading">저장된 사용자 프리셋</h3>
+    <div id="customPresetList"></div>
+  </dialog>
+
+  <!-- Variable Template Fill Modal -->
+  <dialog id="templateVarDialog">
+    <div class="dialog-header">
+      <h2 class="dialog-title" data-i18n="templateVarTitle">템플릿 변수 입력</h2>
+      <button type="button" class="btn" data-close="templateVarDialog" data-i18n="closeBtn">닫기</button>
+    </div>
+    <div id="templateVarFields"></div>
+    <div class="topbar-group" style="margin-top: 12px; justify-content: flex-end;">
+      <button type="button" id="templateVarApplyBtn" class="btn" data-i18n="templateVarApply">입력창에 적용</button>
+      <button type="button" id="templateVarApplySendBtn" class="btn btn-primary" data-i18n="templateVarApplySend">적용 후 바로 전송</button>
+    </div>
+  </dialog>
+
+  <!-- Add / Edit / Manage Custom AI Modal -->
+  <dialog id="customAiDialog">
+    <div class="dialog-header">
+      <h2 class="dialog-title" data-i18n="customDialogTitle">사용자 지정 AI 추가 / 관리</h2>
+      <button type="button" class="btn" data-close="customAiDialog" data-i18n="closeBtn">닫기</button>
+    </div>
+
+    <form id="customAiForm">
+      <input type="hidden" id="customAiEditId" value="" />
+      <div class="form-field">
+        <label for="customAiName" data-i18n="customNameLabel">서비스 이름</label>
+        <input
+          type="text"
+          id="customAiName"
+          class="text-input"
+          data-i18n-placeholder="customNamePlaceholder"
+          placeholder="예: Perplexity"
+          required
+        />
+      </div>
+      <div class="form-field">
+        <label for="customAiUrl" data-i18n="customUrlLabel">AI 웹사이트 주소 (HTTPS)</label>
+        <input
+          type="url"
+          id="customAiUrl"
+          class="text-input"
+          data-i18n-placeholder="customUrlPlaceholder"
+          placeholder="https://www.perplexity.ai/"
+          required
+        />
+      </div>
+      <div class="setting-row" style="margin-bottom: 12px;">
+        <label for="customAiColor" data-i18n="customColorLabel">구분 색상</label>
+        <input type="color" id="customAiColor" value="#0ea5e9" />
+      </div>
+      <div class="topbar-group">
+        <button type="submit" id="customAiSubmitBtn" class="btn btn-primary" style="flex: 1;" data-i18n="customAddSubmit">AI 등록</button>
+        <button type="button" id="customAiCancelEditBtn" class="btn" hidden data-i18n="customCancelEdit">수정 취소</button>
+      </div>
+    </form>
+
+    <h3 style="margin: 16px 0 8px; font-size: 13px;" data-i18n="customListHeading">등록된 사용자 AI</h3>
+    <div id="customAiList"></div>
+  </dialog>
+
+  <!-- Settings & Backup Modal -->
+  <dialog id="settingsDialog">
+    <div class="dialog-header">
+      <h2 class="dialog-title" data-i18n="settingsTitle">환경 설정 및 백업</h2>
+      <button type="button" class="btn" data-close="settingsDialog" data-i18n="closeBtn">닫기</button>
+    </div>
+    <p class="muted" data-i18n="sidePanelHint">단일 탭에서 작동하여 우측 사이드패널(AI Team Studio 등)과 충돌 없이 공존합니다.</p>
+    <p class="muted" data-i18n="shortcutHint">단축키: Alt+1~4 패널 확대/복원 · Alt+N 새 대화 · Alt+P 입력창 이동</p>
+    <div class="setting-row">
+      <label for="langSelect" data-i18n="labelLanguage">언어</label>
+      <select id="langSelect">
+        <option value="ko">한국어</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <label for="themeSelect" data-i18n="labelTheme">테마</label>
+      <select id="themeSelect">
+        <option value="light" data-i18n="themeLight">라이트</option>
+        <option value="dark" data-i18n="themeDark">다크</option>
+        <option value="system" data-i18n="themeSystem">시스템 기본</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <label for="restoreLastUrlsToggle" data-i18n="labelRestoreLastUrls">마지막 채팅방 이어서 열기 (브라우저 재실행 시)</label>
+      <input type="checkbox" id="restoreLastUrlsToggle" />
+    </div>
+    <div class="setting-row">
+      <label for="protectDraftsToggle" data-i18n="labelProtectDrafts">기존 초안 보호 (작성 중인 패널 덮어쓰기 방지)</label>
+      <input type="checkbox" id="protectDraftsToggle" />
+    </div>
+    <div class="setting-row">
+      <label for="saveHistoryToggle" data-i18n="labelSaveHistory">프롬프트 기록 로컬 저장</label>
+      <input type="checkbox" id="saveHistoryToggle" />
+    </div>
+    <details style="margin-top: 10px; border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px;">
+      <summary style="cursor: pointer; font-weight: 600; font-size: 12px;" data-i18n="selectorSummary">고급: 사이트별 CSS 셀렉터 오버라이드 (DOM 변경 대응)</summary>
+      <div style="margin-top: 10px;">
+        <div class="form-field">
+          <label for="selectorHostSelect" data-i18n="selectorHostLabel">대상 사이트</label>
+          <select id="selectorHostSelect" class="text-input"></select>
+        </div>
+        <div class="form-field">
+          <label for="selectorEditorInput" data-i18n="selectorEditorLabel">입력창 셀렉터 (선택)</label>
+          <input type="text" id="selectorEditorInput" class="text-input" placeholder="#prompt-textarea" />
+        </div>
+        <div class="form-field">
+          <label for="selectorSendInput" data-i18n="selectorSendLabel">전송 버튼 셀렉터 (선택)</label>
+          <input type="text" id="selectorSendInput" class="text-input" placeholder="button[data-testid='send-button']" />
+        </div>
+        <div class="topbar-group">
+          <button type="button" id="saveSelectorBtn" class="btn btn-primary" data-i18n="selectorSaveBtn">셀렉터 저장</button>
+          <button type="button" id="resetSelectorBtn" class="btn" data-i18n="selectorResetBtn">기본값 복원</button>
+        </div>
+      </div>
+    </details>
+    <div class="topbar-group" style="margin-top: 12px; flex-wrap: wrap;">
+      <button type="button" id="exportJsonBtn" class="btn" data-i18n="exportJson">JSON 백업 내보내기</button>
+      <button type="button" id="importJsonBtn" class="btn" data-i18n="importJson">JSON 백업 가져오기</button>
+      <input type="file" id="importFileInput" accept="application/json" hidden />
+      <button type="button" id="wipeAllBtn" class="btn btn-danger" data-i18n="wipeAll">전체 초기화</button>
+    </div>
+  </dialog>
+
+  <!-- Templates & History Modal -->
+  <dialog id="historyDialog">
+    <div class="dialog-header">
+      <h2 class="dialog-title" data-i18n="historyTitle">프롬프트 템플릿 및 기록</h2>
+      <button type="button" class="btn" data-close="historyDialog" data-i18n="closeBtn">닫기</button>
+    </div>
+    <p class="muted" data-i18n="templateVarHint">팁: 템플릿에 {{주제}} 처럼 넣으면 불러올 때 변수 입력창이 자동으로 열립니다.</p>
+    <h3 style="margin: 6px 0;" data-i18n="templatesHeading">저장된 템플릿</h3>
+    <div id="templateTagBar" class="topbar-group" style="margin-bottom: 8px; flex-wrap: wrap;"></div>
+    <div id="templateList"></div>
+    <div class="dialog-header" style="margin-top: 12px;">
+      <h3 style="margin: 0;" data-i18n="historyHeading">최근 프롬프트 기록</h3>
+      <button type="button" id="clearHistoryBtn" class="btn btn-danger" data-i18n="clearHistory">기록 삭제</button>
+    </div>
+    <input type="search" id="historySearchInput" class="text-input" style="width: 100%; margin-bottom: 8px;" data-i18n-placeholder="historySearchPlaceholder" placeholder="프롬프트 또는 AI 이름으로 검색..." />
+    <div id="historyList"></div>
+  </dialog>
+
+  <!-- Template Edit Modal -->
+  <dialog id="templateEditDialog">
+    <div class="dialog-header">
+      <h2 class="dialog-title" data-i18n="templateEditTitle">템플릿 수정</h2>
+      <button type="button" class="btn" data-close="templateEditDialog" data-i18n="closeBtn">닫기</button>
+    </div>
+    <form id="templateEditForm">
+      <input type="hidden" id="editTemplateId" value="" />
+      <div class="form-field">
+        <label for="editTemplateTitle" data-i18n="templateTitleLabel">템플릿 제목</label>
+        <input type="text" id="editTemplateTitle" class="text-input" required />
+      </div>
+      <div class="form-field">
+        <label for="editTemplateTag" data-i18n="templateTagLabel">카테고리 태그</label>
+        <select id="editTemplateTag" class="text-input">
+          <option value="general" data-i18n="tagGeneral">일반</option>
+          <option value="coding" data-i18n="tagCoding">코딩</option>
+          <option value="planning" data-i18n="tagPlanning">기획</option>
+          <option value="translation" data-i18n="tagTranslation">번역</option>
+          <option value="review" data-i18n="tagReview">검수</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="editTemplateContent" data-i18n="templateContentLabel">템플릿 내용</label>
+        <textarea id="editTemplateContent" class="prompt-input" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="templateUpdateBtn">수정 저장</button>
+    </form>
+  </dialog>
+
+  <!-- Confirm Modal -->
+  <dialog id="confirmDialog">
+    <p id="confirmMessage" style="margin: 0 0 14px;"></p>
+    <div class="topbar-group" style="justify-content: flex-end;">
+      <button type="button" id="confirmCancelBtn" class="btn" data-i18n="confirmCancel">취소</button>
+      <button type="button" id="confirmOkBtn" class="btn btn-danger" data-i18n="confirmYes">확인</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./workspace.js"></script>
+</body>
+</html>

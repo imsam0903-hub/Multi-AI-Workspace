@@ -1,0 +1,59 @@
+name: Publish versioned release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate version, packages and checksums
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="$(node -e 'const fs=require("fs"); const m=JSON.parse(fs.readFileSync("manifest.json","utf8")); process.stdout.write(m.version)')"
+          test "v${VERSION}" = "${RELEASE_TAG}"
+          ASSET_DIR="release-assets/${VERSION}"
+          INSTALL="${ASSET_DIR}/Multi-AI-Workspace-v1.0.0-store-extension.zip"
+          SOURCE="${ASSET_DIR}/Multi-AI-Workspace-v1.0.0-source.zip"
+          CHECKSUMS="${ASSET_DIR}/SHA256SUMS.txt"
+          test -f "${INSTALL}"
+          test -f "${SOURCE}"
+          test -f "${CHECKSUMS}"
+          (cd "${ASSET_DIR}" && sha256sum -c SHA256SUMS.txt)
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="${RELEASE_TAG#v}"
+          ASSET_DIR="release-assets/${VERSION}"
+          INSTALL="${ASSET_DIR}/Multi-AI-Workspace-v1.0.0-store-extension.zip"
+          SOURCE="${ASSET_DIR}/Multi-AI-Workspace-v1.0.0-source.zip"
+          CHECKSUMS="${ASSET_DIR}/SHA256SUMS.txt"
+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            gh release upload "${RELEASE_TAG}" "${INSTALL}" "${SOURCE}" "${CHECKSUMS}" --clobber
+          else
+            gh release create "${RELEASE_TAG}" "${INSTALL}" "${SOURCE}" "${CHECKSUMS}" \
+              --title "Multi-AI-Workspace ${RELEASE_TAG}" \
+              --generate-notes --target "${GITHUB_SHA}"
+          fi

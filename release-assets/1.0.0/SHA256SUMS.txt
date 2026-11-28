@@ -1,0 +1,2 @@
+b7f98703d65c25a5e09ad06f2b85b2734c17ac850efef5ef37ddbb779e98b720  Multi-AI-Workspace-v1.0.0-store-extension.zip
+cd9a8649a39e3e410f1f874bf93f3445ecd3e8c291699cb638a18f64e8044956  Multi-AI-Workspace-v1.0.0-source.zip
