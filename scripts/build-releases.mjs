@@ -1,5 +1,5 @@
 /**
- * Multi AI Workspace v0.6.0 - Dual Edition Release Builder
+ * Multi AI Workspace v1.1.1 - Dual Edition Release Builder
  *
  * Produces two distinct manifest configurations from the same codebase:
  * 1. Local Edition (manifest.json): Full single-tab 3-panel iframe + Ctrl+Enter + 📋 copy (Developer Mode).
@@ -16,7 +16,7 @@ const ROOT = path.resolve(__dirname, '..');
 
 export function buildStoreManifest(localManifest) {
   const store = structuredClone(localManifest);
-  store.name = 'Multi AI Workspace (Store Edition)';
+  store.name = '__MSG_storeAppName__';
   store.permissions = ['storage'];
   delete store.host_permissions;
   delete store.optional_host_permissions;

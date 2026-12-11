@@ -1,9 +1,9 @@
 {
   "name": "multi-ai-workspace",
-  "version": "1.0.0",
+  "version": "1.1.1",
   "private": true,
   "type": "module",
-  "description": "Standalone Chrome MV3 Single-Tab Multi-Panel AI Workspace (v1.0.0)",
+  "description": "Standalone Chrome MV3 Single-Tab Multi-Panel AI Workspace (v1.1.1)",
   "scripts": {
     "test": "node tests/unit/run-tests.mjs",
     "build:releases": "node scripts/build-releases.mjs"
