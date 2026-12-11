@@ -8,6 +8,7 @@ import {
   BUILTIN_PRESETS,
   DEFAULT_PROVIDERS,
   DEFAULT_SETTINGS,
+  detectDefaultLanguage,
   DEFAULT_WORKSPACE,
   STORAGE_KEYS
 } from '../utils/constants.js';
@@ -54,7 +55,7 @@ export class LocalStore {
 
   async getSettings() {
     const saved = await this._get(STORAGE_KEYS.SETTINGS);
-    return { ...DEFAULT_SETTINGS, ...(saved && typeof saved === 'object' ? saved : {}) };
+    return { ...DEFAULT_SETTINGS, language: detectDefaultLanguage(), ...(saved && typeof saved === 'object' ? saved : {}) };
   }
 
   async saveSettings(partial) {
@@ -393,7 +394,7 @@ export class LocalStore {
 
   async wipeAll() {
     await Promise.all([
-      this._set(STORAGE_KEYS.SETTINGS, { ...DEFAULT_SETTINGS }),
+      this._set(STORAGE_KEYS.SETTINGS, { ...DEFAULT_SETTINGS, language: detectDefaultLanguage() }),
       this._set(STORAGE_KEYS.WORKSPACE, cloneDefaultWorkspace()),
       this._set(STORAGE_KEYS.CUSTOM_PROVIDERS, []),
       this._set(STORAGE_KEYS.CUSTOM_PRESETS, []),

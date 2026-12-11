@@ -1,0 +1,23 @@
+{
+  "appName": {
+    "message": "Multi AI Workspace"
+  },
+  "storeAppName": {
+    "message": "Multi AI Workspace (스토어판)"
+  },
+  "appShortName": {
+    "message": "Multi AI"
+  },
+  "appDescription": {
+    "message": "ChatGPT·Gemini·Claude·Grok을 한 탭에서. 여러 AI 대화를 한 워크스페이스에서 정리하세요."
+  },
+  "actionTitle": {
+    "message": "멀티 AI 워크스페이스 탭 열기"
+  },
+  "togglePromptBar": {
+    "message": "하단 통합 입력창 올리기 / 내리기"
+  },
+  "newChatAll": {
+    "message": "표시된 모든 AI 패널 새 대화 시작"
+  }
+}

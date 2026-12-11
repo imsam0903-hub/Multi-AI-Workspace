@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Multi AI Workspace",
-  "short_name": "Multi AI",
-  "version": "1.0.0",
-  "description": "하나의 Chrome 탭에서 ChatGPT·Gemini·Claude·Meta Muse·사용자 지정 AI를 나란히 사용하고 우측 AI Team Studio 사이드패널과 공존하는 독립형 멀티 AI 워크스페이스",
+  "name": "__MSG_appName__",
+  "short_name": "__MSG_appShortName__",
+  "version": "1.1.1",
+  "description": "__MSG_appDescription__",
   "minimum_chrome_version": "116",
   "permissions": [
     "storage",
@@ -26,7 +26,7 @@
     "service_worker": "src/background/service-worker.js"
   },
   "action": {
-    "default_title": "멀티 AI 워크스페이스 탭 열기",
+    "default_title": "__MSG_actionTitle__",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",
@@ -38,13 +38,13 @@
       "suggested_key": {
         "default": "Alt+P"
       },
-      "description": "하단 통합 입력창 올리기 / 내리기 (패널 내부에서도 작동)"
+      "description": "__MSG_togglePromptBar__"
     },
     "new-chat-all": {
       "suggested_key": {
         "default": "Alt+N"
       },
-      "description": "표시된 모든 AI 패널 새 대화 시작"
+      "description": "__MSG_newChatAll__"
     }
   },
   "icons": {
@@ -54,5 +54,6 @@
   },
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'"
-  }
+  },
+  "default_locale": "en"
 }

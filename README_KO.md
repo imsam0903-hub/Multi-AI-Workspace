@@ -1,4 +1,4 @@
-# Multi AI Workspace v1.0.0
+# Multi AI Workspace v1.1.1
 
 하나의 Chrome 탭 안에서 **ChatGPT · Google Gemini · Claude · Meta Muse · Grok · 사용자 지정 AI**를 나란히 사용하고, 오른쪽 Chrome 사이드패널은 **AI Team Studio** 전용으로 그대로 비워 두는 독립형 Manifest V3 멀티 AI 워크스페이스입니다.
 
@@ -13,4 +13,4 @@
 - **작업 프리셋 & 사용자 지정 AI**: 상단 1클릭 프리셋 전환/저장, `+ AI 추가`로 무제한 HTTPS AI 추가·수정·삭제.
 - **템플릿 & 기록 관리**: `{{변수}}` 변수형 템플릿, 카테고리 태그(`일반`·`코딩`·`기획`·`번역`·`검수`) 필터 및 인라인 수정, 프롬프트 기록 검색 및 상단 고정(`📌`).
 - **장기 유지보수 & 백업**: 설정 창 내 DOM 변경 대응 커스텀 CSS 셀렉터 오버라이드, 전체 설정·프리셋·템플릿·기록 JSON 백업/복원.
-- **공개 배포 파일**: Chrome 웹 스토어 최소 권한용 `store-extension.zip`과 전체 공개 소스 `source.zip`을 제공합니다. 로컬 개인용 ZIP은 공개 저장소 및 Release에 포함하지 않습니다.
+- **배포판 이원화**: 로컬 개인용(`local-extension.zip`)과 Chrome 웹 스토어 최소 권한용(`store-extension.zip`) 분리 제공.

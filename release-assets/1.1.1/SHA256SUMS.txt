@@ -1,0 +1,2 @@
+8bdcffae4ba599acb032009c705f5f6d2157b7353d73c25f9b4602c131307b9e  Multi-AI-Workspace-v1.1.1-install.zip
+56e7e035db7543ef236e0ff8d6a562a56399a47b6be50b08cb8cc533a67e253e  Multi-AI-Workspace-v1.1.1-source.zip

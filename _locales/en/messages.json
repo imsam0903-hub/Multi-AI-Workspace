@@ -1,0 +1,23 @@
+{
+  "appName": {
+    "message": "Multi AI Workspace"
+  },
+  "storeAppName": {
+    "message": "Multi AI Workspace (Store Edition)"
+  },
+  "appShortName": {
+    "message": "Multi AI"
+  },
+  "appDescription": {
+    "message": "ChatGPT, Gemini, Claude, Grok in One Tab. Organize multiple AI chats in one workspace."
+  },
+  "actionTitle": {
+    "message": "Open the Multi AI Workspace tab"
+  },
+  "togglePromptBar": {
+    "message": "Show or hide the shared prompt bar"
+  },
+  "newChatAll": {
+    "message": "Start new chats in all visible AI panels"
+  }
+}

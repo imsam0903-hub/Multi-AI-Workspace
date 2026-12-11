@@ -1,21 +1,18 @@
-# Multi AI Workspace v1.0.0 공개 배포 안내
+# 배포판 이원화 안내서 (Multi AI Workspace v1.1.1)
 
-이 저장소에는 Multi AI Workspace v1.0.0의 전체 공개 소스와 Chrome 웹 스토어 제출용 최소 권한 패키지가 포함됩니다.
+Multi AI Workspace는 동일한 코드베이스에서 목적에 맞는 두 가지 배포판을 제공합니다.
 
-## 공개 파일
-- Chrome 웹 스토어 제출용: `Multi-AI-Workspace-v1.0.0-store-extension.zip`
-- 전체 공개 소스: `Multi-AI-Workspace-v1.0.0-source.zip`
-- GitHub Release: https://github.com/imsam0903-hub/Multi-AI-Workspace/releases
+| 구분 | 로컬 개인용 (`local-extension.zip`) | 웹 스토어 공개용 (`store-extension.zip`) |
+| --- | --- | --- |
+| 설치 방식 | Chrome `chrome://extensions` 개발자 모드 | Chrome 웹 스토어 심사 제출용 |
+| 필수 권한 | `storage`, `declarativeNetRequest`, `scripting`, `webNavigation` | `storage` 단독 (최소 권한) |
+| 단일 탭 3패널 `iframe` | ChatGPT · Gemini · Claude · Meta Muse · 사용자 AI 모두 지원 | 사이트가 허용하는 프레임만 표시 (차단 시 `↗` 새 탭 열기 활용) |
+| `Ctrl+Enter` 자동 전송 / `📋` 응답 복사 | 지원 | 수동 복사·붙여넣기 기본 |
+| AI Team Studio 사이드패널 공존 | 완전 공존 (`sidePanel` 미사용) | 완전 공존 (`sidePanel` 미사용) |
 
-로컬 개인용 ZIP은 사용자의 요청에 따라 GitHub 저장소와 Release에 포함하지 않습니다.
-
-## 패키지 차이
-- 저장소 루트 `manifest.json`은 전체 공개 소스의 개발용 매니페스트이며 개발·검토를 위한 권한을 포함합니다.
-- `store-extension.zip`은 Chrome 웹 스토어 제출용 패키지이며 `storage` 권한만 선언한 최소 권한 매니페스트를 사용합니다.
-- Chrome 웹 스토어 개발자 대시보드에는 반드시 `store-extension.zip`을 제출합니다. 공개 소스 ZIP을 스토어 패키지로 제출하지 않습니다.
-
-## 자동 Release
-`v1.0.0` 태그를 푸시하면 GitHub Actions가 버전과 체크섬을 확인한 뒤 스토어용 ZIP, 공개 소스 ZIP 및 SHA-256 파일을 Release에 첨부합니다.
-
-## 개발자 모드 테스트
-전체 소스를 내려받은 뒤 Chrome의 `chrome://extensions`에서 개발자 모드를 켜고 저장소 루트 폴더를 압축해제된 확장 프로그램으로 불러옵니다. Chrome 웹 스토어 제출용 동작은 별도 스토어 ZIP으로 검증합니다.
+## 빌드 방법
+```bash
+npm test
+npm run build:releases
+```
+`dist/manifest.store.json`이 생성되며, 공개 스토어 심사 제출 시 `manifest.json` 대신 `manifest.store.json`을 사용해 패키징합니다. 두 배포판 모두 루트의 `_locales/` 디렉터리를 포함해야 합니다.
