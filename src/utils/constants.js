@@ -1,10 +1,10 @@
 /**
- * Multi AI Workspace v1.0.0 - Shared Constants
+ * Multi AI Workspace v1.1.1 - Shared Constants
  * Fully backward-compatible with v0.3.0 ~ v0.7.x storage keys.
  */
 
 export const APP_NAMESPACE = 'multi_ai_workspace';
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.1.1';
 
 export const STORAGE_KEYS = Object.freeze({
   WORKSPACE: `${APP_NAMESPACE}:workspace_v3`,
@@ -130,8 +130,22 @@ export const BUILTIN_PRESETS = Object.freeze([
   }
 ]);
 
+
+export const SUPPORTED_LANG_CODES = Object.freeze(['ko', 'en', 'ja', 'zh', 'es', 'fr', 'de', 'pt', 'ro', 'vi']);
+
+export function detectDefaultLanguage(langInput = null) {
+  const raw = String(
+    langInput ??
+      globalThis.chrome?.i18n?.getUILanguage?.() ??
+      globalThis.navigator?.language ??
+      'en'
+  ).toLowerCase();
+  const base = raw.split(/[-_]/)[0];
+  return SUPPORTED_LANG_CODES.includes(base) ? base : 'en';
+}
+
 export const DEFAULT_SETTINGS = Object.freeze({
-  language: 'ko',
+  language: detectDefaultLanguage(),
   theme: 'light',
   showPromptBar: true,
   savePromptHistory: true,

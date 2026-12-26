@@ -1,17 +1,13 @@
-# Multi AI Workspace v1.0.0 설치 안내
+# 설치 및 업데이트 안내서 (Multi AI Workspace v1.1.1)
 
-## 공개 배포 패키지
-- Chrome 웹 스토어 제출용: `Multi-AI-Workspace-v1.0.0-store-extension.zip`
-- 전체 공개 소스: `Multi-AI-Workspace-v1.0.0-source.zip`
+## 1. 신규 설치 (로컬 개발자 모드)
+1. `Multi-AI-Workspace-v1.1.1-local-extension.zip` 압축을 원하는 폴더에 해제합니다.
+2. Chrome 주소창에 `chrome://extensions`를 입력하고 **개발자 모드**를 켭니다.
+3. **압축해제된 확장 프로그램을 로드합니다**에서 `manifest.json`이 있는 폴더를 선택합니다.
+4. 도구 모음 아이콘을 눌러 단일 탭 워크스페이스를 열고, 오른쪽 사이드패널에 **AI Team Studio**를 함께 열어 사용합니다.
 
-로컬 개인용 ZIP은 공개 저장소와 GitHub Release에 포함하지 않습니다.
-
-## 전체 공개 소스에서 개발자 모드로 테스트
-1. 공개 소스 ZIP을 압축 해제합니다.
-2. Chrome 주소창에 `chrome://extensions`를 입력합니다.
-3. 개발자 모드를 켭니다.
-4. **압축해제된 확장 프로그램을 로드합니다**를 누릅니다.
-5. `manifest.json`이 있는 공개 소스 폴더를 선택합니다.
-
-## Chrome 웹 스토어 설치
-Chrome 웹 스토어 제출 및 배포에는 `store-extension.zip`을 사용합니다. 전체 공개 소스 ZIP은 스토어 제출용 패키지가 아닙니다.
+## 2. 기존 로컬판에서 업데이트
+1. 안전을 위해 설정에서 **JSON 백업 내보내기**를 권장합니다.
+2. 새 ZIP 압축을 기존 설치 폴더에 그대로 덮어씁니다.
+3. `chrome://extensions`에서 **Multi AI Workspace** 새로고침(↻)을 누르고 열린 워크스페이스 탭을 `F5`로 새로고침합니다.
+4. 기존의 모든 설정·사용자 AI·프리셋·템플릿·고정 기록이 그대로 유지됩니다.

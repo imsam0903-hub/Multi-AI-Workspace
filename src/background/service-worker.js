@@ -1,5 +1,5 @@
 /**
- * Multi AI Workspace v1.0.0 - Self-Contained MV3 Service Worker (Zero ES imports)
+ * Multi AI Workspace v1.1.0 - Self-Contained MV3 Service Worker (Zero ES imports)
  *
  * - Classic self-contained Service Worker (zero module-load errors).
  * - Uses chrome.webNavigation.getAllFrames({ tabId }) + explicit `frameIds: [frameId]`

@@ -1,13 +1,13 @@
 /**
- * Multi AI Workspace v1.0.0 - Workspace Controller
+ * Multi AI Workspace v1.1.1 - Workspace Controller
  *
- * New in v1.0.0:
+ * New in v1.1.0:
  * 1. Workspace Presets: 1-click switch in top bar + save/delete custom presets + JSON backup.
  * 2. Per-panel "Copy Last Response" (📋) button for instant handoff to AI Team Studio.
  * 3. Variable Prompt Templates (`{{topic}}`) with auto-opened fill & apply/send modal.
  */
 
-import { DISPATCH_RESULT, LAYOUTS, MESSAGE_TYPES, TEMPLATE_TAGS } from '../utils/constants.js';
+import { APP_VERSION, DISPATCH_RESULT, LAYOUTS, MESSAGE_TYPES, TEMPLATE_TAGS } from '../utils/constants.js';
 import { localStore } from '../storage/store.js';
 import { validateCustomProvider, validatePromptText } from '../security/input-validator.js';
 import { createTranslator } from '../i18n/messages.js';
@@ -1198,7 +1198,7 @@ function bindEvents() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `multi-ai-workspace-v1.0.0-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `multi-ai-workspace-v${APP_VERSION}-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
     showToast(state.t('toastExported'));
